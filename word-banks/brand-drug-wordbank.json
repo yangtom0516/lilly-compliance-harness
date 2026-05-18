@@ -1,0 +1,849 @@
+﻿[
+    {
+        "bad":  "穆丰达",
+        "good":  "穆峰达®",
+        "category":  "药品名称",
+        "errorType":  "同音错别字",
+        "note":  "商品名"
+    },
+    {
+        "bad":  "木峰达",
+        "good":  "穆峰达®",
+        "category":  "药品名称",
+        "errorType":  "同音错别字",
+        "note":  "商品名"
+    },
+    {
+        "bad":  "慕峰达",
+        "good":  "穆峰达®",
+        "category":  "药品名称",
+        "errorType":  "同音错别字",
+        "note":  "商品名"
+    },
+    {
+        "bad":  "穆封达",
+        "good":  "穆峰达®",
+        "category":  "药品名称",
+        "errorType":  "同音错别字",
+        "note":  "商品名"
+    },
+    {
+        "bad":  "穆风达",
+        "good":  "穆峰达®",
+        "category":  "药品名称",
+        "errorType":  "同音错别字",
+        "note":  "商品名"
+    },
+    {
+        "bad":  "mounjaro",
+        "good":  "MOUNJARO®",
+        "category":  "药品名称",
+        "errorType":  "英文大小写",
+        "note":  "商品名须全大写+®"
+    },
+    {
+        "bad":  "Mountjaro",
+        "good":  "MOUNJARO®",
+        "category":  "药品名称",
+        "errorType":  "英文拼写错误",
+        "note":  "多余字母t"
+    },
+    {
+        "bad":  "Mounjarro",
+        "good":  "MOUNJARO®",
+        "category":  "药品名称",
+        "errorType":  "英文拼写错误",
+        "note":  "重复字母r"
+    },
+    {
+        "bad":  "moonjaro",
+        "good":  "MOUNJARO®",
+        "category":  "药品名称",
+        "errorType":  "英文拼写错误",
+        "note":  "同音错拼"
+    },
+    {
+        "bad":  "替波肽",
+        "good":  "替尔泊肽",
+        "category":  "药品名称",
+        "errorType":  "漏字/错别字",
+        "note":  "通用名"
+    },
+    {
+        "bad":  "替博肽",
+        "good":  "替尔泊肽",
+        "category":  "药品名称",
+        "errorType":  "同音错别字",
+        "note":  "通用名"
+    },
+    {
+        "bad":  "替尔博肽",
+        "good":  "替尔泊肽",
+        "category":  "药品名称",
+        "errorType":  "同音错别字",
+        "note":  "\u0027泊\u0027误写为\u0027博\u0027"
+    },
+    {
+        "bad":  "替泊肽",
+        "good":  "替尔泊肽",
+        "category":  "药品名称",
+        "errorType":  "漏字",
+        "note":  "漏\u0027尔\u0027字"
+    },
+    {
+        "bad":  "tirzapatide",
+        "good":  "tirzepatide",
+        "category":  "药品名称",
+        "errorType":  "英文拼写错误",
+        "note":  "正确通用名"
+    },
+    {
+        "bad":  "terzapatide",
+        "good":  "tirzepatide",
+        "category":  "药品名称",
+        "errorType":  "英文拼写错误",
+        "note":  "音似错拼"
+    },
+    {
+        "bad":  "TIRZEPATIDE",
+        "good":  "tirzepatide",
+        "category":  "药品名称",
+        "errorType":  "英文大小写",
+        "note":  "通用名用全小写"
+    },
+    {
+        "bad":  "Tirzepatide",
+        "good":  "tirzepatide",
+        "category":  "药品名称",
+        "errorType":  "英文大小写",
+        "note":  "通用名用全小写"
+    },
+    {
+        "bad":  "降糖药 / 糖尿病药",
+        "good":  "2型糖尿病血糖控制用药",
+        "category":  "适应症",
+        "errorType":  "2型糖尿病",
+        "note":  "适应症规范表述"
+    },
+    {
+        "bad":  "减肥药 / 减重针",
+        "good":  "长期体重管理用药",
+        "category":  "适应症",
+        "errorType":  "体重管理",
+        "note":  "适应症规范表述"
+    },
+    {
+        "bad":  "打呼噜治疗",
+        "good":  "中度至重度阻塞性睡眠呼吸暂停（OSA）治疗",
+        "category":  "适应症",
+        "errorType":  "OSA",
+        "note":  "适应症规范表述"
+    },
+    {
+        "bad":  "肥胖 BMI\u003e28",
+        "good":  "初始BMI≥28 kg/m²（肥胖）",
+        "category":  "适应症",
+        "errorType":  "体重管理",
+        "note":  "中国诊断标准"
+    },
+    {
+        "bad":  "超重BMI\u003e24有合并症",
+        "good":  "初始BMI≥24 kg/m²（超重）伴≥1种体重相关合并症",
+        "category":  "适应症",
+        "errorType":  "体重管理",
+        "note":  "中国诊断标准"
+    },
+    {
+        "bad":  "1型糖尿病可用",
+        "good":  "❌禁用——本品不适用于1型糖尿病",
+        "category":  "适应症",
+        "errorType":  "禁忌",
+        "note":  "说明书明确禁止"
+    },
+    {
+        "bad":  "饮食控制基础上用",
+        "good":  "在饮食控制和运动基础上使用",
+        "category":  "适应症",
+        "errorType":  "2型糖尿病",
+        "note":  "完整前提表述"
+    },
+    {
+        "bad":  "中重度打鼾",
+        "good":  "中度至重度OSA（AHI≥15次/小时）",
+        "category":  "适应症",
+        "errorType":  "OSA",
+        "note":  "须含AHI定义"
+    },
+    {
+        "bad":  "肥胖合并症——睡眠呼吸暂停",
+        "good":  "阻塞性睡眠呼吸暂停（OSA）",
+        "category":  "适应症",
+        "errorType":  "OSA",
+        "note":  "全称+缩写首次出现"
+    },
+    {
+        "bad":  "打一针 / 周制剂",
+        "good":  "皮下注射，每周一次",
+        "category":  "用法用量",
+        "errorType":  "给药方式",
+        "note":  ""
+    },
+    {
+        "bad":  "起始剂量2.5",
+        "good":  "推荐起始剂量：2.5 mg，皮下注射，每周一次",
+        "category":  "用法用量",
+        "errorType":  "起始剂量",
+        "note":  ""
+    },
+    {
+        "bad":  "4周加量",
+        "good":  "给药4周后，将剂量增至5 mg，每周一次",
+        "category":  "用法用量",
+        "errorType":  "剂量递增",
+        "note":  ""
+    },
+    {
+        "bad":  "维持剂量5/10/15mg",
+        "good":  "2型糖尿病和体重管理维持剂量：5 mg、10 mg或15 mg/周",
+        "category":  "用法用量",
+        "errorType":  "维持剂量",
+        "note":  ""
+    },
+    {
+        "bad":  "OSA维持剂量",
+        "good":  "OSA维持剂量：10 mg或15 mg，每周一次，皮下注射",
+        "category":  "用法用量",
+        "errorType":  "OSA剂量",
+        "note":  ""
+    },
+    {
+        "bad":  "最大剂量20mg",
+        "good":  "最大给药剂量：15 mg，每周一次（该规格暂缺）",
+        "category":  "用法用量",
+        "errorType":  "最大剂量",
+        "note":  "纠正常见错误"
+    },
+    {
+        "bad":  "肚子 / 大腿 / 胳膊打针",
+        "good":  "腹部或大腿皮下注射；或由他人在上臂后侧注射",
+        "category":  "用法用量",
+        "errorType":  "注射部位",
+        "note":  ""
+    },
+    {
+        "bad":  "每次打同一个位置",
+        "good":  "每次注射时应轮换注射部位",
+        "category":  "用法用量",
+        "errorType":  "注射操作",
+        "note":  ""
+    },
+    {
+        "bad":  "需要饭前/饭后打",
+        "good":  "可在一天中任何时间给药，不必考虑是否进餐",
+        "category":  "用法用量",
+        "errorType":  "给药时间",
+        "note":  ""
+    },
+    {
+        "bad":  "遗漏后立即补打",
+        "good":  "遗漏后4天（96小时）内尽快补打；超过4天则跳过",
+        "category":  "用法用量",
+        "errorType":  "漏药处理",
+        "note":  ""
+    },
+    {
+        "bad":  "胰岛素可以混在一起打",
+        "good":  "本品与胰岛素不得混合，应分别单独注射给药",
+        "category":  "用法用量",
+        "errorType":  "联合用药",
+        "note":  ""
+    },
+    {
+        "bad":  "2~8°C冷冻保存",
+        "good":  "避光，密闭，2~8℃保存，不得冷冻",
+        "category":  "用法用量",
+        "errorType":  "贮藏",
+        "note":  ""
+    },
+    {
+        "bad":  "室温可放一个月",
+        "good":  "必要时≤30℃避光，最多保存21天",
+        "category":  "用法用量",
+        "errorType":  "贮藏",
+        "note":  ""
+    },
+    {
+        "bad":  "有效期36个月",
+        "good":  "有效期：24个月",
+        "category":  "用法用量",
+        "errorType":  "有效期",
+        "note":  "纠正错误"
+    },
+    {
+        "bad":  "规格0.5ml:2.5mg",
+        "good":  "规格：0.5 ml∶2.5 mg / 5 mg / 7.5 mg / 10 mg（4种）",
+        "category":  "用法用量",
+        "errorType":  "规格",
+        "note":  "说明书4种规格"
+    },
+    {
+        "bad":  "surpass-1 / Surpass1 / SURPASS1",
+        "good":  "SURPASS-1",
+        "category":  "临床研究",
+        "errorType":  "2型糖尿病",
+        "note":  "单药治疗，40周，安慰剂对照"
+    },
+    {
+        "bad":  "surpass-2 / Surpass 2",
+        "good":  "SURPASS-2",
+        "category":  "临床研究",
+        "errorType":  "2型糖尿病",
+        "note":  "联合二甲双胍 vs 司美格鲁肽1mg，40周"
+    },
+    {
+        "bad":  "surpass-3",
+        "good":  "SURPASS-3",
+        "category":  "临床研究",
+        "errorType":  "2型糖尿病",
+        "note":  "联合二甲双胍±SGLT2i vs 德谷胰岛素，52周"
+    },
+    {
+        "bad":  "surpass-4",
+        "good":  "SURPASS-4",
+        "category":  "临床研究",
+        "errorType":  "2型糖尿病",
+        "note":  "联合1-3种口服药 vs 甘精胰岛素，104周"
+    },
+    {
+        "bad":  "surpass-5",
+        "good":  "SURPASS-5",
+        "category":  "临床研究",
+        "errorType":  "2型糖尿病",
+        "note":  "联合滴定基础胰岛素，40周，安慰剂对照"
+    },
+    {
+        "bad":  "surpass ap combo / ap-combo",
+        "good":  "SURPASS-AP-Combo",
+        "category":  "临床研究",
+        "errorType":  "2型糖尿病",
+        "note":  "中国人群，联合二甲双胍±磺脲类 vs 甘精胰岛素"
+    },
+    {
+        "bad":  "surpass cn ins",
+        "good":  "SURPASS-CN-INS",
+        "category":  "临床研究",
+        "errorType":  "2型糖尿病",
+        "note":  "中国人群，联合滴定基础胰岛素，40周"
+    },
+    {
+        "bad":  "surmount-1 / Surmount1",
+        "good":  "SURMOUNT-1",
+        "category":  "临床研究",
+        "errorType":  "体重管理",
+        "note":  "非2型糖尿病，BMI≥30或≥27有合并症，72周"
+    },
+    {
+        "bad":  "surmount-2",
+        "good":  "SURMOUNT-2",
+        "category":  "临床研究",
+        "errorType":  "体重管理",
+        "note":  "2型糖尿病，BMI≥27，72周"
+    },
+    {
+        "bad":  "surmount cn / surmount china",
+        "good":  "SURMOUNT-CN",
+        "category":  "临床研究",
+        "errorType":  "体重管理",
+        "note":  "中国人群，非2型糖尿病，52周"
+    },
+    {
+        "bad":  "osa研究1 / osa study1",
+        "good":  "OSA研究1",
+        "category":  "临床研究",
+        "errorType":  "OSA",
+        "note":  "不能/不愿用PAP疗法，52周，安慰剂对照"
+    },
+    {
+        "bad":  "osa研究2 / osa study2",
+        "good":  "OSA研究2",
+        "category":  "临床研究",
+        "errorType":  "OSA",
+        "note":  "接受PAP疗法，52周，安慰剂对照"
+    },
+    {
+        "bad":  "surmount",
+        "good":  "SURMOUNT",
+        "category":  "临床研究",
+        "errorType":  "体重管理",
+        "note":  "研究项目名须全大写"
+    },
+    {
+        "bad":  "surpass",
+        "good":  "SURPASS",
+        "category":  "临床研究",
+        "errorType":  "2型糖尿病",
+        "note":  "研究项目名须全大写"
+    },
+    {
+        "bad":  "双靶点药 / 双受体药",
+        "good":  "GIP/GLP-1双受体激动剂",
+        "category":  "专业术语",
+        "errorType":  "作用机制",
+        "note":  "全称+双斜线格式"
+    },
+    {
+        "bad":  "Gip受体 / glp1受体",
+        "good":  "GIP受体 / GLP-1受体",
+        "category":  "专业术语",
+        "errorType":  "缩写规范",
+        "note":  "缩写须全大写+连字符"
+    },
+    {
+        "bad":  "HBA1C / hba1c",
+        "good":  "HbA1c",
+        "category":  "专业术语",
+        "errorType":  "检验指标",
+        "note":  "标准糖化血红蛋白写法"
+    },
+    {
+        "bad":  "HbA1C",
+        "good":  "HbA1c",
+        "category":  "专业术语",
+        "errorType":  "检验指标",
+        "note":  "末位c须小写"
+    },
+    {
+        "bad":  "空腹血糖FSG",
+        "good":  "FSG（mmol/L）",
+        "category":  "专业术语",
+        "errorType":  "检验指标",
+        "note":  "不可省略单位"
+    },
+    {
+        "bad":  "BMI指数",
+        "good":  "BMI（kg/m²）",
+        "category":  "专业术语",
+        "errorType":  "检验指标",
+        "note":  "\u0027BMI指数\u0027为冗余表述"
+    },
+    {
+        "bad":  "sglt2i / sglt-2i",
+        "good":  "SGLT2i",
+        "category":  "专业术语",
+        "errorType":  "缩写规范",
+        "note":  "钠-葡萄糖协同转运蛋白2抑制剂"
+    },
+    {
+        "bad":  "甲状腺癌（MTC）",
+        "good":  "甲状腺髓样癌（MTC）",
+        "category":  "专业术语",
+        "errorType":  "疾病名称",
+        "note":  "全称首次出现须完整"
+    },
+    {
+        "bad":  "MEN2 / men2",
+        "good":  "MEN 2",
+        "category":  "专业术语",
+        "errorType":  "疾病名称",
+        "note":  "2型多发性内分泌腺瘤综合征"
+    },
+    {
+        "bad":  "呼吸暂停指数 / 打鼾指数",
+        "good":  "呼吸暂停低通气指数（AHI）",
+        "category":  "专业术语",
+        "errorType":  "检验指标",
+        "note":  "全称+缩写"
+    },
+    {
+        "bad":  "AHI次/小时",
+        "good":  "AHI（次/小时）",
+        "category":  "专业术语",
+        "errorType":  "检验指标",
+        "note":  "须含括号+单位"
+    },
+    {
+        "bad":  "半衰期5天",
+        "good":  "消除半衰期约为5至6天",
+        "category":  "专业术语",
+        "errorType":  "药代动力学",
+        "note":  "说明书明确表述"
+    },
+    {
+        "bad":  "生物利用度80",
+        "good":  "平均绝对生物利用度约80%（皮下注射）",
+        "category":  "专业术语",
+        "errorType":  "药代动力学",
+        "note":  "不可省略%"
+    },
+    {
+        "bad":  "达峰时间24小时",
+        "good":  "达最大血浆浓度中位时间约24小时（范围8-72小时）",
+        "category":  "专业术语",
+        "errorType":  "药代动力学",
+        "note":  "含范围"
+    },
+    {
+        "bad":  "蛋白结合率",
+        "good":  "替尔泊肽与血浆白蛋白高度结合（99%）",
+        "category":  "专业术语",
+        "errorType":  "药代动力学",
+        "note":  "含具体数值"
+    },
+    {
+        "bad":  "GLP-1激动剂",
+        "good":  "GIP/GLP-1双受体激动剂",
+        "category":  "专业术语",
+        "errorType":  "作用机制",
+        "note":  "穆峰达同时激动GIP和GLP-1"
+    },
+    {
+        "bad":  "ADA / 抗体",
+        "good":  "抗药抗体（ADA）",
+        "category":  "专业术语",
+        "errorType":  "免疫原性",
+        "note":  "全称+缩写首次出现"
+    },
+    {
+        "bad":  "eGFR",
+        "good":  "eGFR（mL/min/1.73 m²）",
+        "category":  "专业术语",
+        "errorType":  "检验指标",
+        "note":  "估算肾小球滤过率须含单位"
+    },
+    {
+        "bad":  "DEXA扫描",
+        "good":  "双能X射线吸收测定法（DEXA）",
+        "category":  "专业术语",
+        "errorType":  "检查方法",
+        "note":  "全称+缩写"
+    },
+    {
+        "bad":  "MACE心血管",
+        "good":  "主要心血管不良事件（MACE-4）",
+        "category":  "专业术语",
+        "errorType":  "终点事件",
+        "note":  "含复合终点说明"
+    },
+    {
+        "bad":  "恶心想吐",
+        "good":  "恶心（最常见胃肠道不良反应）",
+        "category":  "不良反应",
+        "errorType":  "常见",
+        "note":  "2型糖尿病：5mg 12%，10mg 15%，15mg 18%"
+    },
+    {
+        "bad":  "拉肚子",
+        "good":  "腹泻",
+        "category":  "不良反应",
+        "errorType":  "常见",
+        "note":  "2型糖尿病：5mg 12%，10mg 13%，15mg 17%"
+    },
+    {
+        "bad":  "吃不下 / 没胃口",
+        "good":  "食欲下降",
+        "category":  "不良反应",
+        "errorType":  "常见",
+        "note":  "2型糖尿病：5mg 5%，10mg 10%，15mg 11%"
+    },
+    {
+        "bad":  "呕吐",
+        "good":  "呕吐",
+        "category":  "不良反应",
+        "errorType":  "常见",
+        "note":  "2型糖尿病：5mg 5%，10mg 5%，15mg 9%"
+    },
+    {
+        "bad":  "便秘",
+        "good":  "便秘（含硬便）",
+        "category":  "不良反应",
+        "errorType":  "常见",
+        "note":  "2型糖尿病：5mg 6%，10mg 6%，15mg 7%"
+    },
+    {
+        "bad":  "胃不舒服",
+        "good":  "消化不良",
+        "category":  "不良反应",
+        "errorType":  "常见",
+        "note":  "2型糖尿病：5mg 8%，10mg 8%，15mg 5%"
+    },
+    {
+        "bad":  "低血糖",
+        "good":  "低血糖（血糖\u003c3.0 mmol/L）",
+        "category":  "不良反应",
+        "errorType":  "需监测",
+        "note":  "联合磺脲类：5mg 13.8%，10mg 9.9%，15mg 12.8%"
+    },
+    {
+        "bad":  "重度低血糖",
+        "good":  "重度低血糖（需他人协助给予碳水化合物、胰高血糖素或其他复苏措施）",
+        "category":  "不良反应",
+        "errorType":  "严重",
+        "note":  "单药治疗发生率极低"
+    },
+    {
+        "bad":  "过敏",
+        "good":  "超敏反应（速发严重过敏反应 / 血管性水肿）",
+        "category":  "不良反应",
+        "errorType":  "严重",
+        "note":  "上市后有严重过敏反应报告；罕见≥0.01%且\u003c0.1%"
+    },
+    {
+        "bad":  "胰腺炎",
+        "good":  "急性胰腺炎（含致命性出血性/坏死性）",
+        "category":  "不良反应",
+        "errorType":  "严重",
+        "note":  "0.23名患者/100暴露年（临床研究）"
+    },
+    {
+        "bad":  "掉头发",
+        "good":  "毛发脱落（与体重减轻相关）",
+        "category":  "不良反应",
+        "errorType":  "常见",
+        "note":  "体重管理：女性7.1% vs 男性0.5%"
+    },
+    {
+        "bad":  "打针部位红 / 痒",
+        "good":  "注射部位各种反应（瘀青/红斑/瘙痒/疼痛/皮疹）",
+        "category":  "不良反应",
+        "errorType":  "常见",
+        "note":  "2型糖尿病安慰剂对照：3.2%（安慰剂0.4%）"
+    },
+    {
+        "bad":  "肾损伤",
+        "good":  "因血容量减少导致的急性肾损伤",
+        "category":  "不良反应",
+        "errorType":  "严重",
+        "note":  "体重管理：0.5%（安慰剂0.2%）"
+    },
+    {
+        "bad":  "胆结石",
+        "good":  "急性胆囊疾病（胆石症/胆绞痛/胆囊切除术）",
+        "category":  "不良反应",
+        "errorType":  "需监测",
+        "note":  "体重管理：胆石症1.1%，胆囊炎0.7%"
+    },
+    {
+        "bad":  "心跳加快",
+        "good":  "心率增加（窦性心动过速）",
+        "category":  "不良反应",
+        "errorType":  "需监测",
+        "note":  "平均增加2-4次/分钟；不延长QTc间期"
+    },
+    {
+        "bad":  "视网膜问题",
+        "good":  "糖尿病视网膜病变并发症",
+        "category":  "不良反应",
+        "errorType":  "需监测",
+        "note":  "有视网膜病变史患者应密切监测"
+    },
+    {
+        "bad":  "胃轻瘫 / 胃排空慢",
+        "good":  "胃排空延迟（首次给药后影响最明显）",
+        "category":  "不良反应",
+        "errorType":  "注意",
+        "note":  "可影响口服药物吸收；手术麻醉需告知"
+    },
+    {
+        "bad":  "自杀倾向",
+        "good":  "自杀行为和意念",
+        "category":  "不良反应",
+        "errorType":  "严重",
+        "note":  "监测抑郁/情绪异常变化；出现时终止治疗"
+    },
+    {
+        "bad":  "误吸",
+        "good":  "与全身麻醉/深度镇静相关的肺误吸",
+        "category":  "不良反应",
+        "errorType":  "严重",
+        "note":  "上市后有报告；术前须告知医护人员"
+    },
+    {
+        "bad":  "淀粉酶升高",
+        "good":  "血清胰淀粉酶/脂肪酶水平升高",
+        "category":  "不良反应",
+        "errorType":  "实验室",
+        "note":  "2型糖尿病：淀粉酶+33%-38%，脂肪酶+31%-42%"
+    },
+    {
+        "bad":  "甲状腺癌患者禁用",
+        "good":  "甲状腺髓样癌（MTC）个人史或家族史患者禁用",
+        "category":  "禁忌人群",
+        "errorType":  "禁用",
+        "note":  "说明书【禁忌】"
+    },
+    {
+        "bad":  "MEN2禁用",
+        "good":  "2型多发性内分泌腺瘤综合征（MEN 2）患者禁用",
+        "category":  "禁忌人群",
+        "errorType":  "禁用",
+        "note":  "说明书【禁忌】"
+    },
+    {
+        "bad":  "过敏者禁用",
+        "good":  "已知对替尔泊肽或辅料成分存在严重超敏反应的患者禁用",
+        "category":  "禁忌人群",
+        "errorType":  "禁用",
+        "note":  "说明书【禁忌】"
+    },
+    {
+        "bad":  "1型糖尿病可以用",
+        "good":  "❌本品不适用于1型糖尿病患者",
+        "category":  "禁忌人群",
+        "errorType":  "禁用",
+        "note":  "说明书【注意事项】"
+    },
+    {
+        "bad":  "孕妇可以用来减重",
+        "good":  "❌妊娠期减重患者不应使用；发现妊娠时应停药",
+        "category":  "禁忌人群",
+        "errorType":  "妊娠",
+        "note":  "说明书【孕妇用药】"
+    },
+    {
+        "bad":  "2型糖尿病孕妇可用",
+        "good":  "仅当潜在获益大于对胎儿风险时，妊娠期2型糖尿病患者方可使用",
+        "category":  "禁忌人群",
+        "errorType":  "妊娠",
+        "note":  "说明书【孕妇用药】"
+    },
+    {
+        "bad":  "母乳喂养期间不能用",
+        "good":  "哺乳期需综合评估，母乳中浓度极低（\u003c0.02%剂量进入乳汁）",
+        "category":  "禁忌人群",
+        "errorType":  "哺乳",
+        "note":  "说明书【哺乳用药】"
+    },
+    {
+        "bad":  "儿童可以用",
+        "good":  "❌18岁以下儿童尚未确定安全性和疗效，不推荐使用",
+        "category":  "禁忌人群",
+        "errorType":  "儿童",
+        "note":  "说明书【儿童用药】"
+    },
+    {
+        "bad":  "肾功能不好要减量",
+        "good":  "肾功能损害患者无需调整剂量（ESRD患者谨慎使用）",
+        "category":  "禁忌人群",
+        "errorType":  "特殊人群",
+        "note":  "说明书【用法用量】"
+    },
+    {
+        "bad":  "肝功能不好要减量",
+        "good":  "肝功能损害患者无需调整剂量（重度肝损害患者谨慎使用）",
+        "category":  "禁忌人群",
+        "errorType":  "特殊人群",
+        "note":  "说明书【用法用量】"
+    },
+    {
+        "bad":  "老人要减量",
+        "good":  "老年患者（≥65岁）无需调整剂量",
+        "category":  "禁忌人群",
+        "errorType":  "老年",
+        "note":  "说明书【老年用药】"
+    },
+    {
+        "bad":  "有自杀史可以用",
+        "good":  "❌有主动自杀意念史的肥胖/超重患者应避免使用",
+        "category":  "禁忌人群",
+        "errorType":  "精神健康",
+        "note":  "说明书【注意事项】"
+    },
+    {
+        "bad":  "手术前可以正常用药",
+        "good":  "计划手术前须告知医护人员正在使用本品（胃排空延迟风险）",
+        "category":  "禁忌人群",
+        "errorType":  "手术",
+        "note":  "说明书【注意事项】"
+    },
+    {
+        "bad":  "口服避孕药不受影响",
+        "good":  "口服激素避孕药患者建议换用非口服避孕措施或前4周加屏障法",
+        "category":  "禁忌人群",
+        "errorType":  "相互作用",
+        "note":  "说明书【药物相互作用】"
+    },
+    {
+        "bad":  "Eli Lily",
+        "good":  "Eli Lilly and Company",
+        "category":  "企业信息",
+        "errorType":  "生产企业",
+        "note":  "漏一个\u0027l\u0027"
+    },
+    {
+        "bad":  "Eli Lily Nederland",
+        "good":  "Eli Lilly Nederland B.V.",
+        "category":  "企业信息",
+        "errorType":  "上市许可持有人",
+        "note":  "须含\u0027B.V.\u0027"
+    },
+    {
+        "bad":  "礼来公司 / 礼来集团",
+        "good":  "礼来（上海）管理有限公司",
+        "category":  "企业信息",
+        "errorType":  "境内责任人",
+        "note":  "区分法律主体"
+    },
+    {
+        "bad":  "莉莉制药 / 莉莉",
+        "good":  "礼来制药",
+        "category":  "企业信息",
+        "errorType":  "中文简称",
+        "note":  "音译错误"
+    },
+    {
+        "bad":  "eli lilly",
+        "good":  "Eli Lilly",
+        "category":  "企业信息",
+        "errorType":  "英文大小写",
+        "note":  "专有名词须大写"
+    },
+    {
+        "bad":  "批准日期2024年5月",
+        "good":  "核准日期：2024年05月15日",
+        "category":  "企业信息",
+        "errorType":  "法规信息",
+        "note":  "完整日期"
+    },
+    {
+        "bad":  "最新修订2026",
+        "good":  "修订日期：2026年02月10日（最新）",
+        "category":  "企业信息",
+        "errorType":  "法规信息",
+        "note":  "最新修订版"
+    },
+    {
+        "bad":  "批准文号HJ20240020",
+        "good":  "国药准字HJ20240020 / HJ20240021 / HJ20240022 / HJ20240023",
+        "category":  "企业信息",
+        "errorType":  "批准文号",
+        "note":  "4个规格对应4个批准文号"
+    },
+    {
+        "bad":  "执行标准JX2024",
+        "good":  "执行标准：JX20240031",
+        "category":  "企业信息",
+        "errorType":  "执行标准",
+        "note":  ""
+    },
+    {
+        "bad":  "电话400-828-2059",
+        "good":  "境内责任人电话：4008282059",
+        "category":  "企业信息",
+        "errorType":  "联系方式",
+        "note":  "格式须与说明书一致"
+    },
+    {
+        "bad":  "生产地址美国",
+        "good":  "Lilly Corporate Center, Indianapolis, Indiana 46285, USA",
+        "category":  "企业信息",
+        "errorType":  "生产地址",
+        "note":  "完整地址"
+    },
+    {
+        "bad":  "注册地址荷兰",
+        "good":  "Papendorpseweg 83, 3528 BJ Utrecht, The Netherlands",
+        "category":  "企业信息",
+        "errorType":  "上市许可持有人地址",
+        "note":  "完整地址"
+    }
+]

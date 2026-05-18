@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Rule {
+  id             String   @id @default(cuid())
+  code           String   @unique // R01–R15
+  name           String
+  type           String   // brand | medical | general
+  operation      String   // replace | delete | flag | insert
+  promptTemplate String   @default("")
+  wordBankPath   String?  // path to word bank JSON file in word-banks/
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  detectionResults DetectionResult[]
+}
+
+model DetectionRun {
+  id        String   @id @default(cuid())
+  inputText String
+  pptOcr    String?
+  modelUsed String   @default("doubao")
+  createdAt DateTime @default(now())
+
+  results DetectionResult[]
+}
+
+model DetectionResult {
+  id          String @id @default(cuid())
+  original    String // triggering text fragment
+  riskType    String // brand | medical | general
+  operation   String // replace | delete_sentence | delete_fragment | flag | insert
+  suggestion  String? // AI-suggested correction
+  explanation String // one-line rationale
+
+  ruleId String
+  rule   Rule @relation(fields: [ruleId], references: [id])
+
+  runId String
+  run   DetectionRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+}
+
+model TestCase {
+  id           String   @id @default(cuid())
+  name         String
+  inputText    String
+  pptOcr       String?
+  ruleCode     String   // e.g. R01
+  expectedJson String   // expected structured output as JSON
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
