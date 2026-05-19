@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 interface Rule {
   id: string;
   code: string;
@@ -20,10 +22,10 @@ const typeLabels: Record<string, string> = {
   medical: "医学规则",
 };
 
-const typeBadgeColors: Record<string, string> = {
-  brand: "bg-blue-100 text-blue-800",
-  general: "bg-green-100 text-green-800",
-  medical: "bg-purple-100 text-purple-800",
+const typeDotColors: Record<string, string> = {
+  brand: "bg-signal-blue",
+  general: "bg-cinder",
+  medical: "bg-ember",
 };
 
 export function RuleSelector({ rules, selected, onChange }: RuleSelectorProps) {
@@ -36,8 +38,18 @@ export function RuleSelector({ rules, selected, onChange }: RuleSelectorProps) {
     {} as Record<string, Rule[]>
   );
 
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>(
+    {}
+  );
+
   const isEnabled = (code: string) => code.startsWith("B-R01");
-  const allEnabledCodes = rules.filter((r) => isEnabled(r.code)).map((r) => r.code);
+  const allEnabledCodes = rules
+    .filter((r) => isEnabled(r.code))
+    .map((r) => r.code);
+
+  function toggleGroup(type: string) {
+    setExpandedGroups((prev) => ({ ...prev, [type]: !prev[type] }));
+  }
 
   function toggle(code: string) {
     if (selected.includes(code)) {
@@ -47,74 +59,145 @@ export function RuleSelector({ rules, selected, onChange }: RuleSelectorProps) {
     }
   }
 
-  function selectGroup(codes: string[]) {
+  function selectGroupRules(codes: string[]) {
     const others = selected.filter((c) => !codes.includes(c));
     onChange([...others, ...codes]);
   }
 
-  function clearGroup(codes: string[]) {
+  function clearGroupRules(codes: string[]) {
     onChange(selected.filter((c) => !codes.includes(c)));
   }
 
-  const allEnabledSelected = allEnabledCodes.every((c) => selected.includes(c));
+  const allEnabledSelected = allEnabledCodes.every((c) =>
+    selected.includes(c)
+  );
 
   return (
-    <div className="space-y-4">
-      {/* 顶部快捷操作 */}
-      <div className="flex items-center justify-between text-xs pb-2 border-b border-gray-200">
-        <span className="text-gray-500">启用规则</span>
+    <div className="space-y-2">
+      {/* Quick actions */}
+      <div className="flex items-center justify-between pb-3 mb-2 border-b border-chalk">
+        <span className="text-xs text-slate">
+          {selected.length} / {allEnabledCodes.length} 条已选
+        </span>
         <button
-          onClick={() => allEnabledSelected ? onChange([]) : onChange(allEnabledCodes)}
-          className="text-red-600 hover:text-red-800 font-medium transition-colors"
+          onClick={() =>
+            allEnabledSelected ? onChange([]) : onChange(allEnabledCodes)
+          }
+          className="text-xs text-obsidian hover:opacity-60 transition-opacity"
         >
-          {allEnabledSelected ? "清空全部" : "全选启用规则"}
+          {allEnabledSelected ? "清空" : "全选"}
         </button>
       </div>
 
+      {/* Collapsible groups */}
       {Object.entries(grouped).map(([type, typeRules]) => {
-        const enabledInGroup = typeRules.filter((r) => isEnabled(r.code)).map((r) => r.code);
-        const allGroupSelected = enabledInGroup.length > 0 && enabledInGroup.every((c) => selected.includes(c));
+        const expanded = expandedGroups[type] ?? false;
+        const enabledInGroup = typeRules
+          .filter((r) => isEnabled(r.code))
+          .map((r) => r.code);
+        const selectedInGroup = typeRules.filter((r) =>
+          selected.includes(r.code)
+        ).length;
+        const allGroupSelected =
+          enabledInGroup.length > 0 &&
+          enabledInGroup.every((c) => selected.includes(c));
 
         return (
-          <div key={type}>
-            <h3 className="flex items-center justify-between text-sm font-semibold text-gray-700 mb-2">
-              <span
-                className={`inline-block px-2 py-0.5 rounded text-xs ${typeBadgeColors[type] || ""}`}
-              >
-                {typeLabels[type] || type}
-              </span>
-              {enabledInGroup.length > 0 && (
-                <button
-                  onClick={() => allGroupSelected ? clearGroup(enabledInGroup) : selectGroup(enabledInGroup)}
-                  className="text-xs text-gray-400 hover:text-gray-600 transition-colors"
+          <div
+            key={type}
+            className="border border-chalk rounded-xl overflow-hidden"
+          >
+            {/* Group header — clickable to expand/collapse */}
+            <button
+              onClick={() => toggleGroup(type)}
+              className="w-full flex items-center justify-between px-4 py-3 hover:bg-powder/50 transition-colors"
+            >
+              <div className="flex items-center gap-2.5">
+                <div
+                  className={`w-2 h-2 rounded-full ${typeDotColors[type] || "bg-fog"}`}
+                />
+                <span className="text-sm font-medium text-obsidian">
+                  {typeLabels[type] || type}
+                </span>
+                <span className="text-xs text-slate">
+                  {selectedInGroup > 0 && `${selectedInGroup} 已选`}
+                </span>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="text-xs text-fog">
+                  {typeRules.length} 条
+                </span>
+                <svg
+                  className={`w-4 h-4 text-gravel transition-transform ${expanded ? "rotate-180" : ""}`}
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2}
                 >
-                  {allGroupSelected ? "清空" : "全选"}
-                </button>
-              )}
-            </h3>
-            <div className="space-y-1">
-              {typeRules.map((rule) => (
-                <label
-                  key={rule.code}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded hover:bg-gray-50 cursor-pointer"
-                >
-                  <input
-                    type="checkbox"
-                    checked={selected.includes(rule.code)}
-                    onChange={() => toggle(rule.code)}
-                    className="rounded border-gray-300"
-                    disabled={!isEnabled(rule.code)}
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M19 9l-7 7-7-7"
                   />
-                  <span className="text-sm text-gray-900 font-mono">
-                    {rule.code}
-                  </span>
-                  <span className="text-sm text-gray-900">{rule.name}</span>
-                  {!isEnabled(rule.code) && (
-                    <span className="text-xs text-gray-500">(即将上线)</span>
-                  )}
-                </label>
-              ))}
-            </div>
+                </svg>
+              </div>
+            </button>
+
+            {/* Expanded content */}
+            {expanded && (
+              <div className="border-t border-chalk px-4 py-3 space-y-1">
+                {/* Group select/clear */}
+                {enabledInGroup.length > 0 && (
+                  <div className="flex justify-end mb-2">
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        allGroupSelected
+                          ? clearGroupRules(enabledInGroup)
+                          : selectGroupRules(enabledInGroup);
+                      }}
+                      className="text-xs text-slate hover:text-obsidian transition-colors"
+                    >
+                      {allGroupSelected ? "清空该组" : "全选该组"}
+                    </button>
+                  </div>
+                )}
+                {typeRules.map((rule) => {
+                  const enabled = isEnabled(rule.code);
+                  const checked = selected.includes(rule.code);
+                  return (
+                    <label
+                      key={rule.code}
+                      className={`flex items-center gap-2.5 px-3 py-2 rounded-lg cursor-pointer transition-colors ${
+                        checked ? "bg-powder" : "hover:bg-powder/50"
+                      } ${!enabled ? "opacity-40 cursor-not-allowed" : ""}`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() => toggle(rule.code)}
+                        disabled={!enabled}
+                        className="w-3.5 h-3.5 rounded border-chalk accent-obsidian"
+                      />
+                      <span className="text-xs font-mono text-gravel w-8">
+                        {rule.code
+                          .replace("B-", "")
+                          .replace("G-", "")
+                          .replace("M-", "")}
+                      </span>
+                      <span className="text-sm text-obsidian">
+                        {rule.name}
+                      </span>
+                      {!enabled && (
+                        <span className="text-[10px] text-fog ml-auto">
+                          soon
+                        </span>
+                      )}
+                    </label>
+                  );
+                })}
+              </div>
+            )}
           </div>
         );
       })}
