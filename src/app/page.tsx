@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/db";
 import { DetectionWorkbench } from "@/components/DetectionWorkbench";
 
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
   const rules = await prisma.rule.findMany({
     select: {
