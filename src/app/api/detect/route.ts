@@ -7,6 +7,7 @@ import type { DetectionFinding } from "@/types/detection";
 const DetectSchema = z.object({
   inputText: z.string().min(1, "输入文本不能为空"),
   pptOcr: z.string().optional(),
+  pptImages: z.array(z.string()).optional(),
   ruleCodes: z.array(z.string()).min(1, "至少选择一条规则"),
 });
 
@@ -21,13 +22,13 @@ export async function POST(request: Request) {
     );
   }
 
-  const { inputText, pptOcr, ruleCodes } = parsed.data;
+  const { inputText, pptOcr, pptImages, ruleCodes } = parsed.data;
 
   try {
     const allFindings: DetectionFinding[] = [];
 
     for (const code of ruleCodes) {
-      const findings = await runRule(code, inputText, pptOcr);
+      const findings = await runRule(code, inputText, pptOcr, pptImages);
       allFindings.push(...findings);
     }
 
@@ -35,6 +36,7 @@ export async function POST(request: Request) {
       data: {
         inputText,
         pptOcr: pptOcr ?? null,
+        ruleCodes: JSON.stringify(ruleCodes),
         results: {
           create: allFindings.map((f) => ({
             original: f.original,

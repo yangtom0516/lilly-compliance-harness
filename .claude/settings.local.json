@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s \"http://localhost:3000/api/wordbank?ruleCode=B-R01\")",
+      "Bash(python3 -c \"f=open\\(r'C:/Users/tomwa/Tezign/lilly-compliance-harness/word-banks/brand-drug-wordbank.json','rb'\\);print\\(f.read\\(4\\)\\);f.close\\(\\)\")",
+      "PowerShell($content = Get-Content 'C:\\\\Users\\\\tomwa\\\\Tezign\\\\lilly-compliance-harness\\\\word-banks\\\\brand-drug-wordbank.json' -Raw -Encoding UTF8; if \\($content[0] -eq [char]0xFEFF\\) { $content = $content.Substring\\(1\\) }; [System.IO.File]::WriteAllText\\('C:\\\\Users\\\\tomwa\\\\Tezign\\\\lilly-compliance-harness\\\\word-banks\\\\brand-drug-wordbank.json', $content, [System.Text.UTF8Encoding]::new\\($false\\)\\); Write-Output \"Fixed: BOM removed\")",
+      "Bash(curl -s \"https://ark.cn-beijing.volces.com/api/v3/models\" -H \"Authorization: Bearer f0c90958-99ab-49b5-bcde-e9000f3ea771\")",
+      "Bash(python3 -c ' *)",
+      "PowerShell(Test-Path *)",
+      "PowerShell(Get-ChildItem *)"
+    ]
+  }
+}

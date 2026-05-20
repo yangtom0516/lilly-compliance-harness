@@ -23,7 +23,8 @@ function fillTemplate(
 export async function runRule(
   ruleCode: string,
   inputText: string,
-  pptOcr?: string
+  pptOcr?: string,
+  images?: string[]
 ): Promise<DetectionFinding[]> {
   const rule = await prisma.rule.findUnique({ where: { code: ruleCode } });
   if (!rule) throw new Error(`Rule ${ruleCode} not found`);
@@ -37,7 +38,7 @@ export async function runRule(
   }
 
   const prompt = fillTemplate(rule.promptTemplate, vars);
-  const llmResponse = await callLLM(prompt);
+  const llmResponse = await callLLM(prompt, images);
 
   try {
     const parsed = JSON.parse(llmResponse.content);

@@ -20,12 +20,36 @@ interface DetectionWorkbenchProps {
 export function DetectionWorkbench({ rules }: DetectionWorkbenchProps) {
   const [inputText, setInputText] = useState("");
   const [pptOcr, setPptOcr] = useState("");
+  const [pptImages, setPptImages] = useState<File[]>([]);
   const [selectedRules, setSelectedRules] = useState<string[]>(["B-R01"]);
   const [findings, setFindings] = useState<DetectionFinding[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [hasRun, setHasRun] = useState(false);
   const resultsRef = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(e.target.files || []);
+    const valid = files.filter((f) =>
+      ["image/jpeg", "image/png", "image/webp"].includes(f.type)
+    );
+    setPptImages((prev) => [...prev, ...valid].slice(0, 5));
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  }
+
+  function removeImage(idx: number) {
+    setPptImages((prev) => prev.filter((_, i) => i !== idx));
+  }
+
+  function fileToBase64(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
 
   async function handleDetect() {
     if (!inputText.trim()) return;
@@ -36,12 +60,18 @@ export function DetectionWorkbench({ rules }: DetectionWorkbenchProps) {
     setFindings([]);
 
     try {
+      const imageDataUrls =
+        pptImages.length > 0
+          ? await Promise.all(pptImages.map(fileToBase64))
+          : undefined;
+
       const res = await fetch("/api/detect", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           inputText: inputText.trim(),
           pptOcr: pptOcr.trim() || undefined,
+          pptImages: imageDataUrls,
           ruleCodes: selectedRules,
         }),
       });
@@ -107,7 +137,7 @@ export function DetectionWorkbench({ rules }: DetectionWorkbenchProps) {
         />
       </div>
 
-      {/* Text inputs — side by side */}
+      {/* Text inputs */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Primary text input */}
         <div className="bg-white rounded-2xl p-6 shadow-[var(--shadow-card)]">
@@ -137,18 +167,72 @@ export function DetectionWorkbench({ rules }: DetectionWorkbenchProps) {
           />
         </div>
 
-        {/* PPT OCR input */}
-        <div className="bg-white rounded-2xl p-6 shadow-[var(--shadow-card)]">
-          <label className="text-sm font-medium text-obsidian mb-3 block">
-            PPT OCR 文本
-            <span className="ml-2 text-xs text-slate font-normal">可选</span>
-          </label>
-          <textarea
-            className="w-full h-52 px-4 py-3 bg-transparent border-b border-obsidian/20 focus:border-obsidian resize-y text-[15px] text-obsidian placeholder:text-slate outline-none transition-colors"
-            placeholder="对应 PPT 页面的 OCR 文本，部分规则需要..."
-            value={pptOcr}
-            onChange={(e) => setPptOcr(e.target.value)}
-          />
+        {/* PPT OCR + Image upload */}
+        <div className="space-y-6">
+          <div className="bg-white rounded-2xl p-6 shadow-[var(--shadow-card)]">
+            <label className="text-sm font-medium text-obsidian mb-3 block">
+              PPT OCR 文本
+              <span className="ml-2 text-xs text-slate font-normal">可选</span>
+            </label>
+            <textarea
+              className="w-full h-32 px-4 py-3 bg-transparent border-b border-obsidian/20 focus:border-obsidian resize-y text-[15px] text-obsidian placeholder:text-slate outline-none transition-colors"
+              placeholder="对应 PPT 页面的 OCR 文本，部分规则需要..."
+              value={pptOcr}
+              onChange={(e) => setPptOcr(e.target.value)}
+            />
+          </div>
+
+          {/* PPT Image upload */}
+          <div className="bg-white rounded-2xl p-6 shadow-[var(--shadow-card)]">
+            <label className="text-sm font-medium text-obsidian mb-3 block">
+              PPT 页面图片
+              <span className="ml-2 text-xs text-slate font-normal">
+                可选 · 最多 5 张
+              </span>
+            </label>
+
+            {/* Image previews */}
+            {pptImages.length > 0 && (
+              <div className="flex gap-3 mb-3 flex-wrap">
+                {pptImages.map((file, idx) => (
+                  <div
+                    key={idx}
+                    className="relative group w-20 h-14 rounded-lg overflow-hidden border border-chalk"
+                  >
+                    <img
+                      src={URL.createObjectURL(file)}
+                      alt={`PPT ${idx + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                    <button
+                      onClick={() => removeImage(idx)}
+                      className="absolute top-0 right-0 w-5 h-5 bg-obsidian/70 text-eggshell text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      ×
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Upload button */}
+            {pptImages.length < 5 && (
+              <button
+                onClick={() => fileInputRef.current?.click()}
+                className="w-full py-3 border border-dashed border-chalk rounded-xl text-sm text-gravel hover:border-obsidian/30 hover:text-obsidian transition-colors"
+              >
+                + 上传图片 (JPG / PNG / WEBP)
+              </button>
+            )}
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              onChange={handleImageUpload}
+              className="hidden"
+            />
+          </div>
         </div>
       </div>
 

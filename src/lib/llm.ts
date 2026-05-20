@@ -20,16 +20,39 @@ export interface LLMResponse {
   model: string;
 }
 
-export async function callLLM(prompt: string): Promise<LLMResponse> {
+type ContentPart =
+  | { type: "text"; text: string }
+  | { type: "image_url"; image_url: { url: string } };
+
+export async function callLLM(
+  prompt: string,
+  images?: string[]
+): Promise<LLMResponse> {
   console.log("[LLM] Calling model:", modelId);
   console.log("[LLM] Prompt length:", prompt.length, "chars");
+  if (images?.length) console.log("[LLM] Images:", images.length);
   const startTime = Date.now();
+
+  let messages: OpenAI.ChatCompletionMessageParam[];
+
+  if (images && images.length > 0) {
+    const content: ContentPart[] = [
+      { type: "text", text: prompt },
+      ...images.map((img) => ({
+        type: "image_url" as const,
+        image_url: { url: img },
+      })),
+    ];
+    messages = [{ role: "user", content }];
+  } else {
+    messages = [{ role: "user", content: prompt }];
+  }
 
   try {
     const response = await client.chat.completions.create(
       {
         model: modelId,
-        messages: [{ role: "user", content: prompt }],
+        messages,
         temperature: 0.1,
       },
       { timeout: 60000 }

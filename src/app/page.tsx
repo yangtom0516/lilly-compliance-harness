@@ -25,7 +25,11 @@ export default async function Home() {
               Compliance Harness
             </span>
           </div>
-          <span className="text-sm text-gravel">Lilly · 合规检测实验平台</span>
+          <div className="flex items-center gap-6">
+            <span className="text-sm text-obsidian font-medium">工作台</span>
+            <a href="/history" className="text-sm text-gravel hover:text-obsidian transition-colors">检测历史</a>
+            <a href="/rules/prompt" className="text-sm text-gravel hover:text-obsidian transition-colors">规则管理</a>
+          </div>
         </div>
       </nav>
 

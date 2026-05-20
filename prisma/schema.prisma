@@ -23,11 +23,14 @@ model Rule {
 }
 
 model DetectionRun {
-  id        String   @id @default(cuid())
-  inputText String
-  pptOcr    String?
-  modelUsed String   @default("doubao")
-  createdAt DateTime @default(now())
+  id             String   @id @default(cuid())
+  inputText      String
+  pptOcr         String?
+  pptImages      String?  // JSON array of image paths
+  ruleCodes      String   @default("[]") // JSON array of rule codes used
+  promptSnapshot String?  // prompt content at execution time
+  modelUsed      String   @default("doubao")
+  createdAt      DateTime @default(now())
 
   results DetectionResult[]
 }
@@ -52,8 +55,11 @@ model TestCase {
   name         String
   inputText    String
   pptOcr       String?
-  ruleCode     String   // e.g. R01
+  ruleCode     String   // e.g. B-R01
   expectedJson String   // expected structured output as JSON
+  verdict      String   @default("") // good | bad
+  sourceRunId  String?  // linked detection run
+  tags         String   @default("[]") // JSON array of tags
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }
