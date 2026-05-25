@@ -42,65 +42,39 @@ export function RuleSelector({ rules, selected, onChange }: RuleSelectorProps) {
     {}
   );
 
-  const isEnabled = (code: string) => code.startsWith("B-R01");
-  const allEnabledCodes = rules
-    .filter((r) => isEnabled(r.code))
-    .map((r) => r.code);
+  const isEnabled = (code: string) => code === "B-R01" || code === "B-R03a";
 
   function toggleGroup(type: string) {
     setExpandedGroups((prev) => ({ ...prev, [type]: !prev[type] }));
   }
 
-  function toggle(code: string) {
-    if (selected.includes(code)) {
-      onChange(selected.filter((c) => c !== code));
-    } else {
-      onChange([...selected, code]);
-    }
+  function selectRule(code: string) {
+    onChange([code]);
   }
-
-  function selectGroupRules(codes: string[]) {
-    const others = selected.filter((c) => !codes.includes(c));
-    onChange([...others, ...codes]);
-  }
-
-  function clearGroupRules(codes: string[]) {
-    onChange(selected.filter((c) => !codes.includes(c)));
-  }
-
-  const allEnabledSelected = allEnabledCodes.every((c) =>
-    selected.includes(c)
-  );
 
   return (
     <div className="space-y-2">
-      {/* Quick actions */}
+      {/* Selection info */}
       <div className="flex items-center justify-between pb-3 mb-2 border-b border-chalk">
         <span className="text-xs text-slate">
-          {selected.length} / {allEnabledCodes.length} 条已选
+          已选：{selected.length > 0 ? selected[0] : "无"}
         </span>
-        <button
-          onClick={() =>
-            allEnabledSelected ? onChange([]) : onChange(allEnabledCodes)
-          }
-          className="text-xs text-obsidian hover:opacity-60 transition-opacity"
-        >
-          {allEnabledSelected ? "清空" : "全选"}
-        </button>
+        {selected.length > 0 && (
+          <button
+            onClick={() => onChange([])}
+            className="text-xs text-obsidian hover:opacity-60 transition-opacity"
+          >
+            清空
+          </button>
+        )}
       </div>
 
       {/* Collapsible groups */}
       {Object.entries(grouped).map(([type, typeRules]) => {
         const expanded = expandedGroups[type] ?? false;
-        const enabledInGroup = typeRules
-          .filter((r) => isEnabled(r.code))
-          .map((r) => r.code);
         const selectedInGroup = typeRules.filter((r) =>
           selected.includes(r.code)
         ).length;
-        const allGroupSelected =
-          enabledInGroup.length > 0 &&
-          enabledInGroup.every((c) => selected.includes(c));
 
         return (
           <div
@@ -146,38 +120,24 @@ export function RuleSelector({ rules, selected, onChange }: RuleSelectorProps) {
             {/* Expanded content */}
             {expanded && (
               <div className="border-t border-chalk px-4 py-3 space-y-1">
-                {/* Group select/clear */}
-                {enabledInGroup.length > 0 && (
-                  <div className="flex justify-end mb-2">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        allGroupSelected
-                          ? clearGroupRules(enabledInGroup)
-                          : selectGroupRules(enabledInGroup);
-                      }}
-                      className="text-xs text-slate hover:text-obsidian transition-colors"
-                    >
-                      {allGroupSelected ? "清空该组" : "全选该组"}
-                    </button>
-                  </div>
-                )}
                 {typeRules.map((rule) => {
                   const enabled = isEnabled(rule.code);
                   const checked = selected.includes(rule.code);
                   return (
                     <label
                       key={rule.code}
+                      onClick={() => enabled && selectRule(rule.code)}
                       className={`flex items-center gap-2.5 px-3 py-2 rounded-lg cursor-pointer transition-colors ${
                         checked ? "bg-powder" : "hover:bg-powder/50"
                       } ${!enabled ? "opacity-40 cursor-not-allowed" : ""}`}
                     >
                       <input
-                        type="checkbox"
+                        type="radio"
+                        name="ruleSelect"
                         checked={checked}
-                        onChange={() => toggle(rule.code)}
+                        onChange={() => selectRule(rule.code)}
                         disabled={!enabled}
-                        className="w-3.5 h-3.5 rounded border-chalk accent-obsidian"
+                        className="w-3.5 h-3.5 border-chalk accent-obsidian"
                       />
                       <span className="text-xs font-mono text-gravel w-8">
                         {rule.code

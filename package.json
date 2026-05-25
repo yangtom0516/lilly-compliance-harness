@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "DATABASE_URL=file:$(pwd)/prisma/dev.db prisma generate && DATABASE_URL=file:$(pwd)/prisma/dev.db prisma db push && DATABASE_URL=file:$(pwd)/prisma/dev.db tsx prisma/seed.ts && NODE_ENV=production next build",
+    "start": "DATABASE_URL=file:$(pwd)/prisma/dev.db TEZIGN_PLATFORM=1 APP_URL=https://medical-compliance.tezign.net next start",
     "lint": "eslint",
     "db:seed": "tsx prisma/seed.ts",
     "test:r01": "node scripts/test-r01.mjs"

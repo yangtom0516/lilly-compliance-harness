@@ -23,12 +23,13 @@ export async function POST(request: Request) {
   }
 
   const { inputText, pptOcr, pptImages, ruleCodes } = parsed.data;
+  const cookieHeader = request.headers.get("cookie") || undefined;
 
   try {
     const allFindings: DetectionFinding[] = [];
 
     for (const code of ruleCodes) {
-      const findings = await runRule(code, inputText, pptOcr, pptImages);
+      const findings = await runRule(code, inputText, pptOcr, pptImages, cookieHeader);
       allFindings.push(...findings);
     }
 

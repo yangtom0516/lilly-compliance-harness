@@ -7,7 +7,18 @@
       "Bash(curl -s \"https://ark.cn-beijing.volces.com/api/v3/models\" -H \"Authorization: Bearer f0c90958-99ab-49b5-bcde-e9000f3ea771\")",
       "Bash(python3 -c ' *)",
       "PowerShell(Test-Path *)",
-      "PowerShell(Get-ChildItem *)"
+      "PowerShell(Get-ChildItem *)",
+      "PowerShell(tezign-ai-appstore help *)",
+      "PowerShell(npm install *)",
+      "PowerShell(tezign-ai-appstore env *)",
+      "PowerShell(tezign-ai-appstore auth *)",
+      "Bash(tezign-ai-appstore project *)",
+      "Bash(tezign-ai-appstore deployment *)",
+      "Bash(DATABASE_URL=file:./prisma/dev.db npx next build)",
+      "Bash(lark-cli docs *)",
+      "Bash(lark-cli drive *)",
+      "PowerShell($word = New-Object -ComObject Word.Application; $word.Visible = $false; $doc = $word.Documents.Open\\('C:\\\\Users\\\\tomwa\\\\Tezign\\\\lilly-compliance-harness\\\\word-banks\\\\brand-terminology.docx'\\); $text = $doc.Content.Text; $doc.Close\\($false\\); $word.Quit\\(\\); $text.Substring\\(0, [Math]::Min\\(3000, $text.Length\\)\\))",
+      "PowerShell($word = New-Object -ComObject Word.Application; $word.Visible = $false; $doc = $word.Documents.Open\\('C:\\\\Users\\\\tomwa\\\\Tezign\\\\lilly-compliance-harness\\\\word-banks\\\\brand-terminology.docx'\\); $text = $doc.Content.Text; $doc.Close\\($false\\); $word.Quit\\(\\); [System.IO.File]::WriteAllText\\('C:\\\\Users\\\\tomwa\\\\Tezign\\\\lilly-compliance-harness\\\\word-banks\\\\brand-terminology-raw.txt', $text, [System.Text.UTF8Encoding]::new\\($false\\)\\))"
     ]
   }
 }

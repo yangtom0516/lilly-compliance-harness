@@ -1,19 +1,24 @@
 import OpenAI from "openai";
 
-const apiKey = process.env.VOLCENGINE_API_KEY || "sk-placeholder";
-const baseURL =
-  process.env.VOLCENGINE_BASE_URL ||
-  "https://ark.cn-beijing.volces.com/api/v3";
-const modelId =
-  process.env.VOLCENGINE_MODEL_ID || "ep-20240101000000-placeholder";
+const isOnPlatform = !!process.env.TEZIGN_PLATFORM || !!process.env.APP_URL;
+
+const appUrl = process.env.APP_URL || "https://medical-compliance.tezign.net";
+const apiKey = isOnPlatform
+  ? "sk-placeholder"
+  : process.env.VOLCENGINE_API_KEY || "sk-placeholder";
+const baseURL = isOnPlatform
+  ? `${appUrl}/api/llm/proxy`
+  : process.env.VOLCENGINE_BASE_URL || "https://ark.cn-beijing.volces.com/api/v3";
+const modelId = isOnPlatform
+  ? (process.env.LLM_MODEL || "doubao-seed-2-0-pro")
+  : process.env.VOLCENGINE_MODEL_ID || "ep-20240101000000-placeholder";
 
 console.log("[LLM Config]", {
+  isOnPlatform,
   baseURL,
   modelId,
-  apiKey: apiKey.slice(0, 8) + "..." + apiKey.slice(-4),
+  apiKey: apiKey.slice(0, 8) + "...",
 });
-
-const client = new OpenAI({ apiKey, baseURL });
 
 export interface LLMResponse {
   content: string;
@@ -26,12 +31,19 @@ type ContentPart =
 
 export async function callLLM(
   prompt: string,
-  images?: string[]
+  images?: string[],
+  cookieHeader?: string
 ): Promise<LLMResponse> {
-  console.log("[LLM] Calling model:", modelId);
+  console.log("[LLM] Calling model:", modelId, "isOnPlatform:", isOnPlatform);
   console.log("[LLM] Prompt length:", prompt.length, "chars");
   if (images?.length) console.log("[LLM] Images:", images.length);
   const startTime = Date.now();
+
+  const client = new OpenAI({
+    apiKey,
+    baseURL,
+    defaultHeaders: isOnPlatform && cookieHeader ? { Cookie: cookieHeader } : undefined,
+  });
 
   let messages: OpenAI.ChatCompletionMessageParam[];
 
@@ -55,7 +67,7 @@ export async function callLLM(
         messages,
         temperature: 0.1,
       },
-      { timeout: 60000 }
+      { timeout: 120000 }
     );
 
     const elapsed = Date.now() - startTime;

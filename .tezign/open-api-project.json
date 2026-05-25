@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "project": {
+    "id": "675d8cf6-48fd-493e-bfd9-a53fa6cf7b48",
+    "name": "Lilly Compliance Harness"
+  },
+  "environment": {
+    "name": "prod",
+    "baseUrl": "https://admin.tezign.net"
+  }
+}
