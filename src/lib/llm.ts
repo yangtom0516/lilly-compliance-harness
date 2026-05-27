@@ -39,11 +39,11 @@ export async function callLLM(
   if (images?.length) console.log("[LLM] Images:", images.length);
   const startTime = Date.now();
 
-  const client = new OpenAI({
-    apiKey,
-    baseURL,
-    defaultHeaders: isOnPlatform && cookieHeader ? { Cookie: cookieHeader } : undefined,
-  });
+  if (isOnPlatform && cookieHeader) {
+    return callLLMViaProxy(prompt, images, cookieHeader, startTime);
+  }
+
+  const client = new OpenAI({ apiKey, baseURL });
 
   let messages: OpenAI.ChatCompletionMessageParam[];
 
@@ -62,34 +62,77 @@ export async function callLLM(
 
   try {
     const response = await client.chat.completions.create(
-      {
-        model: modelId,
-        messages,
-        temperature: 0.1,
-      },
+      { model: modelId, messages, temperature: 0.1 },
       { timeout: 120000 }
     );
 
     const elapsed = Date.now() - startTime;
     console.log("[LLM] Response received in", elapsed, "ms");
-    console.log("[LLM] Model used:", response.model);
 
     const content = response.choices[0]?.message?.content;
-    if (!content) {
-      console.error("[LLM] Empty response from model");
-      throw new Error("LLM returned empty response");
-    }
+    if (!content) throw new Error("LLM returned empty response");
 
     console.log("[LLM] Output length:", content.length, "chars");
-    console.log("[LLM] Output preview:", content.slice(0, 200));
-
-    return {
-      content,
-      model: response.model ?? modelId,
-    };
+    return { content, model: response.model ?? modelId };
   } catch (error) {
     const elapsed = Date.now() - startTime;
     console.error("[LLM] Error after", elapsed, "ms:", error);
     throw error;
   }
+}
+
+async function callLLMViaProxy(
+  prompt: string,
+  images: string[] | undefined,
+  cookieHeader: string,
+  startTime: number
+): Promise<LLMResponse> {
+  type MsgContent = string | ContentPart[];
+  let content: MsgContent = prompt;
+
+  if (images && images.length > 0) {
+    content = [
+      { type: "text", text: prompt },
+      ...images.map((img) => ({
+        type: "image_url" as const,
+        image_url: { url: img },
+      })),
+    ];
+  }
+
+  const body = {
+    model: modelId,
+    messages: [{ role: "user", content }],
+    temperature: 0.1,
+  };
+
+  const url = `${baseURL}/chat/completions`;
+  console.log("[LLM Proxy] POST", url);
+
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Cookie: cookieHeader,
+    },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(120000),
+  });
+
+  if (!response.ok) {
+    const errText = await response.text();
+    const elapsed = Date.now() - startTime;
+    console.error("[LLM Proxy] Error after", elapsed, "ms:", response.status, errText);
+    throw new Error(`${response.status} ${errText}`);
+  }
+
+  const data = await response.json();
+  const elapsed = Date.now() - startTime;
+  console.log("[LLM Proxy] Response received in", elapsed, "ms");
+
+  const text = data.choices?.[0]?.message?.content;
+  if (!text) throw new Error("LLM returned empty response");
+
+  console.log("[LLM Proxy] Output length:", text.length, "chars");
+  return { content: text, model: data.model ?? modelId };
 }
